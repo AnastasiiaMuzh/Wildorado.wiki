@@ -78,10 +78,10 @@
 
 # Technical Requirements
 
-## User Authentication & Authorization
+  User Authentication & Authorization
 - Authentication system (**JWT** or **Session-based**) with roles _(User/Admin)_.
 
-## Database
+  Database
 - Stores **Users**, **Activities**, **Locations**, **Events**, and **Comments**.
 
 ## RESTful API

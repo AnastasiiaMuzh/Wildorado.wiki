@@ -76,19 +76,28 @@
 
 ---
 
-# Technical Requirements
+# Technical Requirements  
 
-- User Authentication & Authorization
-- Authentication system (**JWT** or **Session-based**) with roles _(User/Admin)_.
+## User Authentication & Authorization  
+- Authentication system using **JWT or Session-based authentication**.  
+- Role-based access control (**User/Admin**).  
 
-- Database
-- Stores **Users**, **Activities**, **Locations**, **Events**, and **Comments**.
+## Database  
+- Stores **Users, Activities, Locations, Events, and Comments**.  
+- Relationships between entities properly structured for efficient querying.  
 
-## RESTful API
-- CRUD endpoints for all entities _(Users, Activities, Locations, Events, Comments)_.
+## RESTful API  
+- **CRUD** endpoints for all main entities:  
+  - **Users** – registration, profile management.  
+  - **Activities** – categories of activities (managed by admin).  
+  - **Locations** – places for activities (managed by admin).  
+  - **Events** – user-created events (admin moderation).  
+  - **Comments** – user-generated comments on events.  
+- Secure API with **authentication middleware**.  
 
-## Frontend
-- Built with **React SPA** or another suitable framework.
+## Frontend  
+- Built using **React SPA** or another suitable framework.  
+- Client-side routing for seamless navigation.  
 
-## _(Optional)_ WebSockets
-- Real-time chat feature.
+## (Optional) WebSockets  
+- Real-time **chat** feature for event discussions.  

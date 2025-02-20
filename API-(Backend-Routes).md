@@ -3,7 +3,10 @@
 ## User Authentication & Authorization
 
 ### All Endpoints that Require Authentication
+
 All endpoints that require a current user to be logged in.
+
+**Request:** Any endpoints that require authentication.
 
 **Error Response: Require Authentication**
 
@@ -20,7 +23,10 @@ All endpoints that require a current user to be logged in.
   ```
 
 ### All Endpoints that Require Proper Authorization
-All endpoints that require authentication and the current user does not have the correct role(s) or permission(s).
+
+All endpoints that require authentication AND that the current user has the correct role (e.g., Admin) or is the resource owner.
+
+**Request:** Endpoints that require proper authorization.
 
 **Error Response: Require Proper Authorization**
 
@@ -36,17 +42,18 @@ All endpoints that require authentication and the current user does not have the
   }
   ```
 
-## User Profiles
+## User Authentication
 
-### Get Current User
-Returns the currently logged-in user’s information.
+### Get the Current User
 
-- **Require Authentication:** ✅ Yes
+Returns the information about the current user that is logged in.
+
+- **Require Authentication:** ❌ No
 - **Method:** GET
 - **Route:** `/api/users/me`
 - **Body:** None
 
-**Success Response:**
+**Success Response when there is a logged-in user**
 
 - **Status Code:** 200 OK
 - **Body:**
@@ -54,31 +61,92 @@ Returns the currently logged-in user’s information.
   {
     "user": {
       "id": 1,
-      "username": "john_doe",
-      "email": "john.doe@example.com",
-      "interests": ["hiking", "rafting"]
+      "firstName": "John",
+      "lastName": "Smith",
+      "username": "Smith_John",
+      "email": "john.smith@gmail.com"
     }
   }
   ```
 
-### Register a New User
-Creates a new user account.
+**Success Response when there is no logged-in user**
+
+- **Status Code:** 200 OK
+- **Body:**
+  ```json
+  {
+    "user": null
+  }
+  ```
+
+### Log In a User
+
+Logs in a user with valid credentials and returns the current user's information.
+
+- **Require Authentication:** ❌ No
+- **Method:** POST
+- **Route:** `/api/auth/login`
+- **Headers:** Content-Type: application/json
+- **Body:**
+  ```json
+  {
+    "email": "demo@aa.io",
+    "password": "password"
+  }
+  ```
+
+**Success Response**
+
+- **Status Code:** 200 OK
+- **Body:**
+  ```json
+  {
+    "user": {
+      "id": 1,
+      "firstName": "John",
+      "lastName": "Smith",
+      "username": "Smith_John",
+      "email": "john.smith@gmail.com"
+    }
+  }
+  ```
+
+**Error Response: Invalid credentials**
+
+- **Status Code:** 401 Unauthorized
+- **Body:**
+  ```json
+  {
+    "email": [
+      "Email provided not found."
+    ],
+    "password": [
+      "No such user exists.",
+      "Password was incorrect."
+    ]
+  }
+  ```
+
+### Sign Up a User
+
+Creates a new user, logs them in as the current user, and returns the current user's information.
 
 - **Require Authentication:** ❌ No
 - **Method:** POST
 - **Route:** `/api/auth/signup`
-- **Headers:**
-  - Content-Type: application/json
+- **Headers:** Content-Type: application/json
 - **Body:**
   ```json
   {
-    "username": "john_doe",
-    "email": "john.doe@example.com",
-    "password": "securepassword"
+    "firstName": "John",
+    "lastName": "Smith",
+    "email": "john.smith@gmail.com",
+    "username": "JohnSmith",
+    "password": "secret password"
   }
   ```
 
-**Success Response:**
+**Success Response**
 
 - **Status Code:** 201 Created
 - **Body:**
@@ -86,75 +154,33 @@ Creates a new user account.
   {
     "user": {
       "id": 1,
-      "username": "john_doe",
-      "email": "john.doe@example.com"
+      "firstName": "John",
+      "lastName": "Smith",
+      "email": "john.smith@gmail.com",
+      "username": "JohnSmith"
     }
   }
   ```
 
-**Error Response: User Already Exists**
+**Error response: User already exists**
 
-- **Status Code:** 400 Bad Request
+- **Status Code:** 401 Unauthorized
 - **Body:**
   ```json
   {
-    "errors": {
-      "email": "Email is already in use."
-    }
-  }
-  ```
-
-### Update User Profile
-Edit user profile details.
-
-- **Require Authentication:** ✅ Yes
-- **Method:** PUT
-- **Route:** `/api/users/me`
-- **Headers:**
-  - Content-Type: application/json
-- **Body:**
-  ```json
-  {
-    "username": "new_username",
-    "interests": ["climbing", "camping"]
-  }
-  ```
-
-**Success Response:**
-
-- **Status Code:** 200 OK
-- **Body:**
-  ```json
-  {
-    "user": {
-      "id": 1,
-      "username": "new_username",
-      "interests": ["climbing", "camping"]
-    }
-  }
-  ```
-
-### Delete User Profile
-Deletes the user’s own account.
-
-- **Require Authentication:** ✅ Yes
-- **Method:** DELETE
-- **Route:** `/api/users/me`
-- **Body:** None
-
-**Success Response:**
-
-- **Status Code:** 200 OK
-- **Body:**
-  ```json
-  {
-    "message": "User account deleted successfully."
+    "email": [
+      "Email address is already in use."
+    ],
+    "username": [
+      "Username is already in use."
+    ]
   }
   ```
 
 ## Activities (Admin Only)
 
 ### Get All Activities
+
 Returns a list of all available activities.
 
 - **Require Authentication:** ❌ No
@@ -162,109 +188,66 @@ Returns a list of all available activities.
 - **Route:** `/api/activities`
 - **Body:** None
 
-**Success Response:**
+**Success Response**
 
 - **Status Code:** 200 OK
 - **Body:**
   ```json
   {
-    "activities": [
-      {"id": 1, "name": "Hiking"},
-      {"id": 2, "name": "Kayaking"}
+    "Activities": [
+      {
+        "id": 1,
+        "name": "Hiking",
+        "description": "Long scenic walking"
+      },
+      {
+        "id": 2,
+        "name": "Kayaking",
+        "description": "River or lake adventures"
+      }
     ]
   }
   ```
 
-### Create a New Activity (Admin Only)
+### Create an Activity (Admin Only)
+
+Creates and returns a new activity.
 
 - **Require Authentication:** ✅ Yes (Admin)
 - **Method:** POST
 - **Route:** `/api/activities`
-- **Headers:**
-  - Content-Type: application/json
+- **Headers:** Content-Type: application/json
 - **Body:**
   ```json
   {
-    "name": "Rock Climbing"
+    "name": "Climbing",
+    "description": "Rock or ice climbing"
   }
   ```
 
-**Success Response:**
+**Success Response**
 
 - **Status Code:** 201 Created
 - **Body:**
   ```json
   {
-    "activity": {"id": 3, "name": "Rock Climbing"}
+    "id": 3,
+    "name": "Climbing",
+    "description": "Rock or ice climbing"
   }
   ```
 
-### Delete an Activity (Admin Only)
+**Error Response: Body validation errors**
 
-- **Require Authentication:** ✅ Yes (Admin)
-- **Method:** DELETE
-- **Route:** `/api/activities/:id`
-- **Body:** None
-
-**Success Response:**
-
-- **Status Code:** 200 OK
+- **Status Code:** 400 Bad Request
 - **Body:**
   ```json
   {
-    "message": "Activity deleted successfully."
+    "message": "Validation error",
+    "errors": {
+      "name": "Name is required"
+    }
   }
   ```
 
-## Events
-
-### Get All Events
-Returns a list of all events.
-
-- **Require Authentication:** ❌ No
-- **Method:** GET
-- **Route:** `/api/events`
-- **Body:** None
-
-**Success Response:**
-
-- **Status Code:** 200 OK
-- **Body:**
-  ```json
-  {
-    "events": [
-      {"id": 1, "title": "Mountain Hike", "location": "Rocky Mountains", "date": "2025-06-10"}
-    ]
-  }
-  ```
-
-### Create a New Event
-
-- **Require Authentication:** ✅ Yes
-- **Method:** POST
-- **Route:** `/api/events`
-- **Headers:**
-  - Content-Type: application/json
-- **Body:**
-  ```json
-  {
-    "title": "Sunset Kayaking",
-    "location": "Lake Tahoe",
-    "date": "2025-07-15"
-  }
-  ```
-
-**Success Response:**
-
-- **Status Code:** 201 Created
-- **Body:**
-  ```json
-  {
-    "event": {"id": 2, "title": "Sunset Kayaking", "location": "Lake Tahoe", "date": "2025-07-15"}
-  }
-  ```
-
----
-
-This documentation provides an overview of the API endpoints, authentication requirements, and expected responses for the Wildorado project. More routes can be added as the project expands.
 

@@ -1,103 +1,105 @@
-# Feature List
+# Wildorado Feature List:
 
-## User Profiles
-- **View Profile** _(User/Admin)_  
-  View user details: name, email, interests, saved activities, etc.
+## User Profiles _(Full CRUD)_
+- **View Profile** _(User)_  
+  View user details: username, email, interests, location, friends*, saved events, etc.
 - **Create Profile (Sign Up)** _(Guest → User)_  
-  Register with email, password, and username.
+  - Register with minimal fields: username, email, password.  
+  - After registration, users can complete their profile (photo, interests, bio).
 - **Update Profile** _(User)_  
-  Edit profile details: interests, profile picture, location, bio (optional).
+  - Edit profile details: avatar, interests, description, friends*.
 - **Delete Profile** _(User)_  
-  Delete own account.
+  - Delete own account.
 
-## Activities _(Admin Only)_
-- **View All Activities**  
-  List of available activity categories (Hiking, Kayaking, Climbing, etc.).
-- **Create Activity**  
-  Add a new activity category.
-- **Update Activity**  
-  Edit activity name/description.
-- **Delete Activity**  
-  Remove outdated or irrelevant activities.
-
-## Locations _(Admin Only)_
-- **View All Locations**  
-  List of locations for each activity category.
-- **Create Location**  
-  Add a new location (name, description, best season, difficulty, etc.).
-- **Update Location**  
-  Edit location details (description, photos, access conditions).
-- **Delete Location**  
-  Remove closed or outdated locations.
-
-## Events _(Users manage their own, Admin manages all)_
-- **View All Events**  
-  List of all upcoming or existing events (date, place, organizer).
-- **Create Event** _(User)_  
-  Create an event (select location, date, time, description).
-- **Update Event** _(User/Admin)_  
-  Edit an event (only by the creator or admin).
-- **Delete Event** _(User/Admin)_  
-  Remove an event (only by the creator or admin).
-
-## Comments on Events
-- **View Comments**  
-  View all comments on an event.
-- **Add Comment** _(User)_  
-  Post a comment (questions, discussions, "I'm joining!").
-- **Edit Comment** _(User/Admin)_  
-  Edit own comment (admin can moderate).
-- **Delete Comment** _(User/Admin)_  
-  Remove own comment (admin can delete inappropriate ones).
-
-## _(Optional)_ Favorites
-- **View Favorites** _(User)_  
-  View saved locations or events.
-- **Add to Favorites** _(User)_  
-  Save a location or event.
-- **Remove from Favorites** _(User)_  
-  Remove from favorites.
-
-## _(Optional)_ Friends & Social Features
-- **View Friends List** _(User)_  
-  View added friends.
-- **Add Friend** _(User)_  
-  Send a friend request.
-- **Accept/Reject Friend Request** _(User)_  
-  Accept or decline a request.
-- **Remove Friend** _(User)_  
-  Remove a friend.
-
-## _(Optional)_ Weather & Maps
-- **View Weather Info** _(User)_  
-  Show current weather for a location or event.
-- **View Map** _(User)_  
-  Display the location on a map (Google Maps / Leaflet).
+  *Friends — optional, see below.*
 
 ---
 
-# Technical Requirements  
+## Categories _(Read-Only)_
+- **View All Categories**  
+  - Display a list of predefined categories (Hiking, Biking, Rafting, etc.), each with an illustration/icon. 
+  - Clicking on a category shows a list of corresponding locations.
 
-## User Authentication & Authorization  
-- Authentication system using **JWT or Session-based authentication**.  
-- Role-based access control (**User/Admin**).  
+  *(No CRUD operations, as categories are predefined.)*
 
-## Database  
-- Stores **Users, Activities, Locations, Events, and Comments**.  
-- Relationships between entities properly structured for efficient querying.  
+---
 
-## RESTful API  
-- **CRUD** endpoints for all main entities:  
-  - **Users** – registration, profile management.  
-  - **Activities** – categories of activities (managed by admin).  
-  - **Locations** – places for activities (managed by admin).  
-  - **Events** – user-created events (admin moderation).  
-  - **Comments** – user-generated comments on events.  
-- Secure API with **authentication middleware**.  
+## Locations _(Full CRUD for All Users)_
+- **View All Locations**  
+  - See a list of locations within a selected category (at least 10 pre-seeded).
+- **Create Location** _(User)_  
+  - Add a new location with details: name, description, photo, difficulty (Easy/Medium/Hard), etc.
+- **Update Location** _(User)_  
+  - Edit location details (only the author or open access if no restrictions are applied).
+- **Delete Location** _(User)_  
+  - Remove a location (only the author or general access — to be decided).
 
-## Frontend  
-- Built using **React SPA** or another suitable framework.  
-- Client-side routing for seamless navigation.  
+---
 
-## (Optional) WebSockets  
-- Real-time **chat** feature for event discussions.  
+## Location Reviews _(Full CRUD)_
+- **View Reviews**  
+  - View all reviews for a location, including ratings and comments.
+- **Create Review** _(user)_  
+  - Leave a review with a rating (1–5) and text.
+- **Update Review** _(User owner these reviews)_  
+  - Edit own review.
+- **Delete Review** _(User owner these reviews)_  
+  - Remove own review.
+
+---
+
+## Events _(Full CRUD for Owner)_
+- **View All Events**  
+  - Display a general list of all created events or a calendar view (if implemented).
+- **Create Event** _(User)_  
+  - Create an event with category/location selection, date, time, description, maxParticipants, etc.
+- **Update Event** _(User)_  
+  - Edit only own event (title, time, description).
+- **Delete Event** _(User)_  
+  - Remove own event.
+
+---
+
+## Event Comments _(Chat-like)_
+- **View Comments**  
+  - View all comments in an event discussion.
+- **Add Comment** _(User)_  
+  - Write a comment (poll, suggestion, "I'm going too!").
+- **Edit Comment** _(User)_  
+  - Update own comment.
+- **Delete Comment** _(User)_  
+  - Remove own comment.
+
+---
+
+## (Optional) Favorites
+- **View Favorites** _(User)_  
+  - See a list of saved locations/events.
+- **Add to Favorites** _(User)_  
+  - Add a location or event to favorites.
+- **Remove from Favorites** _(User)_  
+  - Remove an item from favorites.
+
+---
+
+## (Optional) Friends
+- **View Friends List** _(User)_  
+  - See a list of added friends (if implementing social features).
+- **Add Friend / Accept Friend Request**  
+  - Send or accept a friend request.
+- **Remove Friend**  
+  - Remove a friend from the list.
+
+---
+
+## (Optional) Weather & Maps
+- **View Weather Info** _(User)_  
+  - Display weather for a selected location (via external API).
+- **View Map** _(User)_  
+  - Show a map (Google Maps / Leaflet) for a selected location.
+
+---
+
+## (Optional) Calendar UI  
+- **View Events on Calendar**  
+  - A visually appealing representation of events by date, either in the user profile or on a separate page.

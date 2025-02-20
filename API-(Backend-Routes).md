@@ -1,294 +1,259 @@
-🛡 User Authentication & Authorization
-🔒 Authentication Required
-All endpoints that require authentication.
+# Wildorado API Documentation
 
-❌ Error Response: Authentication Required
-css
-Copy
-Edit
-**Status Code**: 401 Unauthorized  
-**Headers**: Content-Type: application/json  
-**Body**:
+## User Authentication & Authorization
+
+### All endpoints that require authentication
+All endpoints that require a current user to be logged in.
+
+#### Request
+- Endpoints that require authentication
+
+#### Error Response: Require authentication
+- **Status Code:** `401 Unauthorized`
+- **Headers:**
+  - `Content-Type: application/json`
+
+#### Body:
+```json
 {
-  "errors": {
-    "message": "Authentication required"
-  }
+    "errors": {
+        "message": "Authentication required"
+    }
 }
-👤 Users
-🔍 Get Current User
-Returns the currently logged-in user's information.
+```
 
-markdown
-Copy
-Edit
-**Require Authentication**: true  
-**Method**: GET  
-**Route**: /api/users/:userId  
-**Body**: none
-✅ Success Response: Logged-in User
+### All endpoints that require proper authorization
+All endpoints that require authentication and the current user does not have the correct role(s) or permission(s).
 
-css
-Copy
-Edit
-**Status Code**: 200 OK  
-**Headers**: Content-Type: application/json  
-**Body**:
+#### Request
+- Endpoints that require proper authorization
+
+#### Error Response: Require proper authorization
+- **Status Code:** `401 Unauthorized`
+- **Headers:**
+  - `Content-Type: application/json`
+
+#### Body:
+```json
 {
-  "user": {
-    "id": 1,
-    "username": "JohnDoe",
-    "email": "john.doe@example.com"
-  }
+    "errors": {
+        "message": "Unauthorized"
+    }
 }
-❌ Success Response: No User Logged In
+```
 
-css
-Copy
-Edit
-**Status Code**: 200 OK  
-**Body**:
+---
+
+## User Routes
+
+### Get the Current User
+Returns the information about the current user that is logged in.
+
+- **Require Authentication:** `true`
+- **Method:** `GET`
+- **Route:** `/api/users/:userId`
+- **Body:** `none`
+
+#### Success Response (Logged-in User)
+- **Status Code:** `200 OK`
+- **Headers:** `Content-Type: application/json`
+
+#### Body:
+```json
 {
-  "user": null
+    "user": {
+        "id": 1,
+        "username": "JohnDoe",
+        "email": "john.doe@example.com"
+    }
 }
-📝 Register a New User
+```
+
+#### Success Response (No User Logged In)
+- **Status Code:** `200 OK`
+- **Headers:** `Content-Type: application/json`
+
+#### Body:
+```json
+{
+    "user": null
+}
+```
+
+### Register a New User
 Creates a new user account.
 
-makefile
-Copy
-Edit
-**Require Authentication**: false  
-**Method**: POST  
-**Route**: /api/auth/signup  
-**Headers**: Content-Type: application/json  
-**Body**:
-{
-  "username": "JohnDoe",
-  "email": "john.doe@example.com",
-  "password": "securepassword"
-}
-✅ Success Response
+- **Require Authentication:** `false`
+- **Method:** `POST`
+- **Route:** `/api/auth/signup`
+- **Headers:** `Content-Type: application/json`
 
-css
-Copy
-Edit
-**Status Code**: 201 Created  
-**Body**:
+#### Body:
+```json
 {
-  "user": {
-    "id": 1,
     "username": "JohnDoe",
-    "email": "john.doe@example.com"
-  }
+    "email": "john.doe@example.com",
+    "password": "securepassword"
 }
-❌ Error Response: User Already Exists
+```
 
-css
-Copy
-Edit
-**Status Code**: 400 Bad Request  
-**Body**:
+#### Success Response
+- **Status Code:** `201 Created`
+- **Headers:** `Content-Type: application/json`
+
+#### Body:
+```json
 {
-  "errors": {
-    "email": "Email is already in use."
-  }
+    "user": {
+        "id": 1,
+        "username": "JohnDoe",
+        "email": "john.doe@example.com"
+    }
 }
-🏕 Activities
-🔍 View All Activities
+```
+
+#### Error Response: User Already Exists
+- **Status Code:** `400 Bad Request`
+- **Headers:** `Content-Type: application/json`
+
+#### Body:
+```json
+{
+    "errors": {
+        "email": "Email is already in use."
+    }
+}
+```
+
+---
+
+## Activities Routes
+
+### View All Activities
 Returns a list of available activity categories.
 
-markdown
-Copy
-Edit
-**Require Authentication**: false  
-**Method**: GET  
-**Route**: /api/activities  
-**Body**: none
-✅ Success Response
+- **Require Authentication:** `false`
+- **Method:** `GET`
+- **Route:** `/api/activities`
+- **Body:** `none`
 
-css
-Copy
-Edit
-**Status Code**: 200 OK  
-**Body**:
+#### Success Response
+- **Status Code:** `200 OK`
+- **Headers:** `Content-Type: application/json`
+
+#### Body:
+```json
 {
-  "activities": [
-    {
-      "id": 1,
-      "name": "Hiking",
-      "description": "Explore nature trails and mountains"
-    },
-    {
-      "id": 2,
-      "name": "Kayaking",
-      "description": "Paddle through rivers and lakes"
-    }
-  ]
+    "activities": [
+        { "id": 1, "name": "Hiking" },
+        { "id": 2, "name": "Rafting" }
+    ]
 }
-➕ Create a New Activity (Admin Only)
-Adds a new activity to the system.
+```
 
-pgsql
-Copy
-Edit
-**Require Authentication**: true  
-**Require Authorization**: Admin  
-**Method**: POST  
-**Route**: /api/activities  
-**Body**:
+---
+
+## Locations Routes
+
+### View All Locations
+Returns a list of locations for each activity.
+
+- **Require Authentication:** `false`
+- **Method:** `GET`
+- **Route:** `/api/locations`
+- **Body:** `none`
+
+#### Success Response
+- **Status Code:** `200 OK`
+- **Headers:** `Content-Type: application/json`
+
+#### Body:
+```json
 {
-  "name": "Rock Climbing",
-  "description": "Climb natural rock formations"
+    "locations": [
+        { "id": 1, "name": "Rocky Mountains", "activity": "Hiking" },
+        { "id": 2, "name": "Colorado River", "activity": "Rafting" }
+    ]
 }
-✅ Success Response
+```
 
-css
-Copy
-Edit
-**Status Code**: 201 Created  
-**Body**:
+---
+
+## Events Routes
+
+### View All Events
+Returns a list of all created events.
+
+- **Require Authentication:** `false`
+- **Method:** `GET`
+- **Route:** `/api/events`
+- **Body:** `none`
+
+#### Success Response
+- **Status Code:** `200 OK`
+- **Headers:** `Content-Type: application/json`
+
+#### Body:
+```json
 {
-  "id": 3,
-  "name": "Rock Climbing",
-  "description": "Climb natural rock formations"
+    "events": [
+        { "id": 1, "name": "Mountain Hiking Trip", "location": "Rocky Mountains" },
+        { "id": 2, "name": "Whitewater Rafting", "location": "Colorado River" }
+    ]
 }
-🎉 Events
-🔍 View All Events
-Returns a list of upcoming events.
+```
 
-markdown
-Copy
-Edit
-**Require Authentication**: false  
-**Method**: GET  
-**Route**: /api/events  
-**Body**: none
-✅ Success Response
+---
 
-css
-Copy
-Edit
-**Status Code**: 200 OK  
-**Body**:
+## Comments Routes
+
+### View All Comments on an Event
+Returns all comments on a specific event.
+
+- **Require Authentication:** `false`
+- **Method:** `GET`
+- **Route:** `/api/events/:eventId/comments`
+- **Body:** `none`
+
+#### Success Response
+- **Status Code:** `200 OK`
+- **Headers:** `Content-Type: application/json`
+
+#### Body:
+```json
 {
-  "events": [
-    {
-      "id": 1,
-      "title": "Mountain Hike",
-      "location": "Colorado Rocky Mountains",
-      "date": "2025-07-10",
-      "organizer": "JohnDoe"
-    }
-  ]
+    "comments": [
+        { "id": 1, "user": "JohnDoe", "comment": "Excited for this event!" }
+    ]
 }
-✏️ Create an Event
-Creates a new event.
+```
 
-makefile
-Copy
-Edit
-**Require Authentication**: true  
-**Method**: POST  
-**Route**: /api/events  
-**Body**:
-{
-  "title": "Sunset Kayaking",
-  "location": "Lake Tahoe",
-  "date": "2025-08-05"
-}
-✅ Success Response
+---
 
-css
-Copy
-Edit
-**Status Code**: 201 Created  
-**Body**:
-{
-  "id": 2,
-  "title": "Sunset Kayaking",
-  "location": "Lake Tahoe",
-  "date": "2025-08-05",
-  "organizer": "JaneDoe"
-}
-💬 Comments
-✍️ Add Comment to an Event
-Adds a comment to an event.
+## Favorites Routes (Optional)
 
-bash
-Copy
-Edit
-**Require Authentication**: true  
-**Method**: POST  
-**Route**: /api/events/:eventId/comments  
-**Body**:
-{
-  "comment": "Looking forward to this!"
-}
-✅ Success Response
+### View Favorites
+Returns a list of the user's saved locations or events.
 
-css
-Copy
-Edit
-**Status Code**: 201 Created  
-**Body**:
-{
-  "id": 1,
-  "user": "JohnDoe",
-  "comment": "Looking forward to this!"
-}
-⭐ Favorites
-Manage favorite locations and events.
+- **Require Authentication:** `true`
+- **Method:** `GET`
+- **Route:** `/api/favorites`
+- **Body:** `none`
 
-❤️ View Favorites
-markdown
-Copy
-Edit
-**Method**: GET  
-**Route**: /api/favorites  
-**Require Authentication**: true  
-**Body**: none  
-✅ Success Response
+#### Success Response
+- **Status Code:** `200 OK`
+- **Headers:** `Content-Type: application/json`
 
-css
-Copy
-Edit
-**Body**:
+#### Body:
+```json
 {
-  "favorites": [
-    {
-      "id": 1,
-      "location": "Rocky Mountains",
-      "event": "Mountain Hike"
-    }
-  ]
+    "favorites": [
+        { "id": 1, "type": "Location", "name": "Rocky Mountains" }
+    ]
 }
-➕ Add to Favorites
-makefile
-Copy
-Edit
-**Method**: POST  
-**Route**: /api/favorites  
-**Body**:
-{
-  "location": "Rocky Mountains"
-}
-❌ Remove from Favorites
-bash
-Copy
-Edit
-**Method**: DELETE  
-**Route**: /api/favorites/:id  
-✅ Success Response
+```
 
-css
-Copy
-Edit
-**Body**:
-{
-  "message": "Successfully removed from favorites"
-}
-📌 Technical Notes
-✔️ RESTful API for all core functionality.
-✔️ JWT-based authentication for secure user sessions.
-✔️ Database stores users, activities, locations, events, and comments.
-✔️ React Frontend built as a SPA (Single Page Application).
-✔️ Optional WebSockets for real-time messaging.
+---
+
+This documentation provides an overview of the API endpoints, authentication requirements, and expected responses for the Wildorado project. More routes can be added as the project expands.
+

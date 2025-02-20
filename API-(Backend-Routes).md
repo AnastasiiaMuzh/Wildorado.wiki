@@ -2,256 +2,267 @@
 
 ## User Authentication & Authorization
 
-### All endpoints that require authentication
+### All Endpoints that Require Authentication
 All endpoints that require a current user to be logged in.
 
-#### Request
-- Endpoints that require authentication
+**Error Response: Require Authentication**
 
-#### Error Response: Require authentication
-- **Status Code:** `401 Unauthorized`
+- **Status Code:** 401 Unauthorized
 - **Headers:**
-  - `Content-Type: application/json`
-
-#### Body:
-```json
-{
+  - Content-Type: application/json
+- **Body:**
+  ```json
+  {
     "errors": {
-        "message": "Authentication required"
+      "message": "Authentication required"
     }
-}
-```
+  }
+  ```
 
-### All endpoints that require proper authorization
+### All Endpoints that Require Proper Authorization
 All endpoints that require authentication and the current user does not have the correct role(s) or permission(s).
 
-#### Request
-- Endpoints that require proper authorization
+**Error Response: Require Proper Authorization**
 
-#### Error Response: Require proper authorization
-- **Status Code:** `401 Unauthorized`
+- **Status Code:** 403 Forbidden
 - **Headers:**
-  - `Content-Type: application/json`
-
-#### Body:
-```json
-{
+  - Content-Type: application/json
+- **Body:**
+  ```json
+  {
     "errors": {
-        "message": "Unauthorized"
+      "message": "Unauthorized"
     }
-}
-```
+  }
+  ```
 
----
+## User Profiles
 
-## User Routes
+### Get Current User
+Returns the currently logged-in user’s information.
 
-### Get the Current User
-Returns the information about the current user that is logged in.
+- **Require Authentication:** ✅ Yes
+- **Method:** GET
+- **Route:** `/api/users/me`
+- **Body:** None
 
-- **Require Authentication:** `true`
-- **Method:** `GET`
-- **Route:** `/api/users/:userId`
-- **Body:** `none`
+**Success Response:**
 
-#### Success Response (Logged-in User)
-- **Status Code:** `200 OK`
-- **Headers:** `Content-Type: application/json`
-
-#### Body:
-```json
-{
+- **Status Code:** 200 OK
+- **Body:**
+  ```json
+  {
     "user": {
-        "id": 1,
-        "username": "JohnDoe",
-        "email": "john.doe@example.com"
+      "id": 1,
+      "username": "john_doe",
+      "email": "john.doe@example.com",
+      "interests": ["hiking", "rafting"]
     }
-}
-```
-
-#### Success Response (No User Logged In)
-- **Status Code:** `200 OK`
-- **Headers:** `Content-Type: application/json`
-
-#### Body:
-```json
-{
-    "user": null
-}
-```
+  }
+  ```
 
 ### Register a New User
 Creates a new user account.
 
-- **Require Authentication:** `false`
-- **Method:** `POST`
+- **Require Authentication:** ❌ No
+- **Method:** POST
 - **Route:** `/api/auth/signup`
-- **Headers:** `Content-Type: application/json`
-
-#### Body:
-```json
-{
-    "username": "JohnDoe",
+- **Headers:**
+  - Content-Type: application/json
+- **Body:**
+  ```json
+  {
+    "username": "john_doe",
     "email": "john.doe@example.com",
     "password": "securepassword"
-}
-```
+  }
+  ```
 
-#### Success Response
-- **Status Code:** `201 Created`
-- **Headers:** `Content-Type: application/json`
+**Success Response:**
 
-#### Body:
-```json
-{
+- **Status Code:** 201 Created
+- **Body:**
+  ```json
+  {
     "user": {
-        "id": 1,
-        "username": "JohnDoe",
-        "email": "john.doe@example.com"
+      "id": 1,
+      "username": "john_doe",
+      "email": "john.doe@example.com"
     }
-}
-```
+  }
+  ```
 
-#### Error Response: User Already Exists
-- **Status Code:** `400 Bad Request`
-- **Headers:** `Content-Type: application/json`
+**Error Response: User Already Exists**
 
-#### Body:
-```json
-{
+- **Status Code:** 400 Bad Request
+- **Body:**
+  ```json
+  {
     "errors": {
-        "email": "Email is already in use."
+      "email": "Email is already in use."
     }
-}
-```
+  }
+  ```
 
----
+### Update User Profile
+Edit user profile details.
 
-## Activities Routes
+- **Require Authentication:** ✅ Yes
+- **Method:** PUT
+- **Route:** `/api/users/me`
+- **Headers:**
+  - Content-Type: application/json
+- **Body:**
+  ```json
+  {
+    "username": "new_username",
+    "interests": ["climbing", "camping"]
+  }
+  ```
 
-### View All Activities
-Returns a list of available activity categories.
+**Success Response:**
 
-- **Require Authentication:** `false`
-- **Method:** `GET`
+- **Status Code:** 200 OK
+- **Body:**
+  ```json
+  {
+    "user": {
+      "id": 1,
+      "username": "new_username",
+      "interests": ["climbing", "camping"]
+    }
+  }
+  ```
+
+### Delete User Profile
+Deletes the user’s own account.
+
+- **Require Authentication:** ✅ Yes
+- **Method:** DELETE
+- **Route:** `/api/users/me`
+- **Body:** None
+
+**Success Response:**
+
+- **Status Code:** 200 OK
+- **Body:**
+  ```json
+  {
+    "message": "User account deleted successfully."
+  }
+  ```
+
+## Activities (Admin Only)
+
+### Get All Activities
+Returns a list of all available activities.
+
+- **Require Authentication:** ❌ No
+- **Method:** GET
 - **Route:** `/api/activities`
-- **Body:** `none`
+- **Body:** None
 
-#### Success Response
-- **Status Code:** `200 OK`
-- **Headers:** `Content-Type: application/json`
+**Success Response:**
 
-#### Body:
-```json
-{
+- **Status Code:** 200 OK
+- **Body:**
+  ```json
+  {
     "activities": [
-        { "id": 1, "name": "Hiking" },
-        { "id": 2, "name": "Rafting" }
+      {"id": 1, "name": "Hiking"},
+      {"id": 2, "name": "Kayaking"}
     ]
-}
-```
+  }
+  ```
 
----
+### Create a New Activity (Admin Only)
 
-## Locations Routes
+- **Require Authentication:** ✅ Yes (Admin)
+- **Method:** POST
+- **Route:** `/api/activities`
+- **Headers:**
+  - Content-Type: application/json
+- **Body:**
+  ```json
+  {
+    "name": "Rock Climbing"
+  }
+  ```
 
-### View All Locations
-Returns a list of locations for each activity.
+**Success Response:**
 
-- **Require Authentication:** `false`
-- **Method:** `GET`
-- **Route:** `/api/locations`
-- **Body:** `none`
+- **Status Code:** 201 Created
+- **Body:**
+  ```json
+  {
+    "activity": {"id": 3, "name": "Rock Climbing"}
+  }
+  ```
 
-#### Success Response
-- **Status Code:** `200 OK`
-- **Headers:** `Content-Type: application/json`
+### Delete an Activity (Admin Only)
 
-#### Body:
-```json
-{
-    "locations": [
-        { "id": 1, "name": "Rocky Mountains", "activity": "Hiking" },
-        { "id": 2, "name": "Colorado River", "activity": "Rafting" }
-    ]
-}
-```
+- **Require Authentication:** ✅ Yes (Admin)
+- **Method:** DELETE
+- **Route:** `/api/activities/:id`
+- **Body:** None
 
----
+**Success Response:**
 
-## Events Routes
+- **Status Code:** 200 OK
+- **Body:**
+  ```json
+  {
+    "message": "Activity deleted successfully."
+  }
+  ```
 
-### View All Events
-Returns a list of all created events.
+## Events
 
-- **Require Authentication:** `false`
-- **Method:** `GET`
+### Get All Events
+Returns a list of all events.
+
+- **Require Authentication:** ❌ No
+- **Method:** GET
 - **Route:** `/api/events`
-- **Body:** `none`
+- **Body:** None
 
-#### Success Response
-- **Status Code:** `200 OK`
-- **Headers:** `Content-Type: application/json`
+**Success Response:**
 
-#### Body:
-```json
-{
+- **Status Code:** 200 OK
+- **Body:**
+  ```json
+  {
     "events": [
-        { "id": 1, "name": "Mountain Hiking Trip", "location": "Rocky Mountains" },
-        { "id": 2, "name": "Whitewater Rafting", "location": "Colorado River" }
+      {"id": 1, "title": "Mountain Hike", "location": "Rocky Mountains", "date": "2025-06-10"}
     ]
-}
-```
+  }
+  ```
 
----
+### Create a New Event
 
-## Comments Routes
+- **Require Authentication:** ✅ Yes
+- **Method:** POST
+- **Route:** `/api/events`
+- **Headers:**
+  - Content-Type: application/json
+- **Body:**
+  ```json
+  {
+    "title": "Sunset Kayaking",
+    "location": "Lake Tahoe",
+    "date": "2025-07-15"
+  }
+  ```
 
-### View All Comments on an Event
-Returns all comments on a specific event.
+**Success Response:**
 
-- **Require Authentication:** `false`
-- **Method:** `GET`
-- **Route:** `/api/events/:eventId/comments`
-- **Body:** `none`
-
-#### Success Response
-- **Status Code:** `200 OK`
-- **Headers:** `Content-Type: application/json`
-
-#### Body:
-```json
-{
-    "comments": [
-        { "id": 1, "user": "JohnDoe", "comment": "Excited for this event!" }
-    ]
-}
-```
-
----
-
-## Favorites Routes (Optional)
-
-### View Favorites
-Returns a list of the user's saved locations or events.
-
-- **Require Authentication:** `true`
-- **Method:** `GET`
-- **Route:** `/api/favorites`
-- **Body:** `none`
-
-#### Success Response
-- **Status Code:** `200 OK`
-- **Headers:** `Content-Type: application/json`
-
-#### Body:
-```json
-{
-    "favorites": [
-        { "id": 1, "type": "Location", "name": "Rocky Mountains" }
-    ]
-}
-```
+- **Status Code:** 201 Created
+- **Body:**
+  ```json
+  {
+    "event": {"id": 2, "title": "Sunset Kayaking", "location": "Lake Tahoe", "date": "2025-07-15"}
+  }
+  ```
 
 ---
 

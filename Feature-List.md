@@ -46,15 +46,16 @@
 ## 👤 User Profiles
 - View own profile _(Registered user)_.
 - Edit profile _(Registered user)_.
-- View other user profiles _(Any user)_.
+- View other user profiles _(Registered user)_.
+- Delete profile -(Registered user)_.
 - See a list of interests and friends _(Registered user)_.
 
-## 🤝 Friends System (Optional)
+## 🤝 Friends System (Bonus)
 - View suggested friends based on shared interests _(Registered user)_.
 - Send and accept friend requests _(Registered user)_.
 - Remove friends _(Registered user)_.
 
-## 📩 Direct Messages (Optional)
+## 📩 Direct Messages (Bonus)
 - Send direct messages (DMs) to friends _(Registered user)_.
 - View recent conversations _(Registered user)_.
 

@@ -7,16 +7,16 @@
 ## 📍 Location Page
 - View all locations in a selected category _(Any user)_.
 - Each location displays:
-  - 🖼 Image
-  - 📍 Name
-  - ⭐ Average rating  
+  - Image
+  - Name
+  - Average rating  
 - Click on a location to navigate to the **Location Details Page** _(Any user)_.
 
 ## 🏔 Location Details Page
 - View detailed information about a location _(Any user)_:
-  - 📸 Photos
-  - 📝 Description
-  - 📊 Key parameters based on category:
+  - Photos
+  - Description
+  - Key parameters based on category:
     - **Hiking** → Elevation, difficulty, distance.
     - **Rafting** → River name, class (I-V).
     - **Camping** → Water availability, fire permission, toilets, max tents.
@@ -37,10 +37,10 @@
 - Create an event _(Registered user)_.
 - Join an existing event _(Registered user)_.
 - View event details _(Any user)_, including:
-  - 📅 Date & Time  
-  - 📍 Location  
-  - 👥 Max Participants  
-  - 💬 Discussion Chat  
+  - Date & Time  
+  - Location  
+  - Max Participants  
+  - Discussion Chat  
 - Leave comments in the event chat _(Participants only)_.
 
 ## 👤 User Profiles
@@ -59,9 +59,9 @@
 - Send direct messages (DMs) to friends _(Registered user)_.
 - View recent conversations _(Registered user)_.
 
-## 🗺 Additional Features (Bonus)
-- 🌦 View the **weather** for a location _(Any user)_.
-- 🗺 See a **Google Map** of the location _(Any user)_.
+## Additional Features (Bonus)
+- View the **weather** for a location _(Any user)_.
+- See a **Google Map** of the location _(Any user)_.
 
 ## 🔐 Technical Requirements
 - ✅ User authentication and authorization.

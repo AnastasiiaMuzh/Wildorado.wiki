@@ -899,7 +899,7 @@ Deletes an existing location.
 
 ## **LOCATION IMAGES**
 
-### ** Add an Image to a Location **
+### **Add an Image to a Location**
 
 Creates and returns a new image for a location specified by its ID.
 

@@ -49,12 +49,14 @@ Returns the information about the current user that is logged in.
 
 - **Require Authentication:** ❌ No
 - **Method:** GET
-- **Route:** `/api/users/me`
+- **Route:** `/api/users/:userId`
 - **Body:** None
 
 **Success Response when there is a logged-in user**
 
-- **Status Code:** 200 OK
+- **Status Code:** 200
+- **Headers:
+- **Content-Type: application/json
 - **Body:**
   ```json
   {

@@ -232,10 +232,10 @@ Returns detailed profile information of a specific user.
 * Route: /api/users/:userId
 * Body: None
 
-*Success Response
-    *Status Code: 200 OK
+* Success Response
+    * Status Code: 200 OK
 
-*Body:
+* Body:
 ```
 {
   "id": 1,
@@ -297,7 +297,7 @@ Body:
 * Error: Unauthorized
     * Status Code: 401 Unauthorized
 
-Body: 
+*  Body: 
 ```
 {
   "message": "Unauthorized. Please log in."
@@ -307,7 +307,7 @@ Body:
 * Error: Invalid Data
     * Status Code: 400 Bad Request
 
-Body: 
+* Body: 
 ```
 {
   "message": "Bio cannot be longer than 500 characters."
@@ -340,7 +340,7 @@ Authorization: Bearer <token>
 * Error: Unauthorized
     * Status Code: 401 Unauthorized
 
-*Body:
+* Body:
 ```
 {
   "message": "Unauthorized. Please log in."
@@ -369,7 +369,7 @@ Sends a friend request to another user.
 * Error: Already Friends
     * Status Code: 400 Bad Request
 
-*Body:
+* Body:
 ```
 {
   "message": "You are already friends."
@@ -472,9 +472,9 @@ Content-Type: application/json
 }
 ```
 * Error: No Categories Found
-*Status Code: 404 Not Found
+* Status Code: 404 Not Found
 
-*Body:
+* Body:
 ```
 {
   "message": "No categories found."
@@ -500,7 +500,7 @@ Returns all locations without filters.
 ```
 Content-Type: application/json
 ```
-*Body:
+* Body:
 ```
 {
   "Locations": [
@@ -655,7 +655,7 @@ Content-Type: application/json
 ```
 Content-Type: application/json
 ```
- Body:
+* Body:
 ```
 {
   "id": 1,
@@ -718,7 +718,8 @@ Content-Type: application/json
   "bestSeason": "Summer"
 }
 ```
-    * Success Response
+
+* Success Response
     * Status Code: 201 Created
 
 * Body:
@@ -845,7 +846,7 @@ Content-Type: application/json
 }
 ```
 * Error: Location Not Found
-* Status Code: 404 Not Found
+    * Status Code: 404 Not Found
 
 * Body:
 ```
@@ -853,8 +854,9 @@ Content-Type: application/json
   "message": "Location not found."
 }
 ```
-* Delete a Location
-* Deletes an existing location.
+### **Delete a Location**
+
+Deletes an existing location.
 
 * Require Authentication: ✅ Yes
 * Require Proper Authorization: Location must belong to the current user
@@ -872,8 +874,8 @@ Content-Type: application/json
   "message": "Location successfully deleted."
 }
 ```
-* Error: Location Not Found
-* Status Code: 404 Not Found
+    * Error: Location Not Found
+    * Status Code: 404 Not Found
 
 * Body:
 ```
@@ -881,8 +883,8 @@ Content-Type: application/json
   "message": "Location not found."
 }
 ```
-* Error: Unauthorized
-* Status Code: 401 Unauthorized
+    * Error: Unauthorized
+    * Status Code: 401 Unauthorized
 
 * Body:
 ```
@@ -890,8 +892,8 @@ Content-Type: application/json
   "message": "Authentication required"
 }
 ```
-* Error: Forbidden
-* Status Code: 403 Forbidden
+    * Error: Forbidden
+    * Status Code: 403 Forbidden
 
 * Body:
 ```
@@ -899,7 +901,7 @@ Content-Type: application/json
   "message": "You do not have permission to perform this action."
 }
 ```
-## **Location Images**
+### **Location Images**
 
 ** Add an Image to a Location **
 

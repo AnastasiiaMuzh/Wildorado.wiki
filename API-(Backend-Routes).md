@@ -43,8 +43,6 @@ All endpoints that require authentication AND that the current role or is the pe
 
 ## User Authentication
 
-## User & Profile API Documentation
-
 ### **1. Get the Current User**
 Returns the currently logged-in user’s information.
 

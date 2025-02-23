@@ -24,8 +24,7 @@ All endpoints that require a current user to be logged in.
 
 ### All Endpoints that Require Proper Authorization
 
-All endpoints that require authentication AND that the current user has the correct role (e.g., Admin) or is the resource owner.
-
+All endpoints that require authentication AND that the current role or is the permission(s).
 **Request:** Endpoints that require proper authorization.
 
 **Error Response: Require Proper Authorization**

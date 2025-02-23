@@ -1,254 +1,183 @@
-# Wildorado API Documentation
-
 ## **USER AUTHENTICATION/AUTHORIZATION**
 
-### **All Endpoints that Require Authentication**
+### **All endpoints that require authentication**
 
 All endpoints that require a current user to be logged in.
 
-#### **Request:**
-Any endpoints that require authentication.
+* Request: endpoints that require authentication
+* Error Response: Require authentication
+    * Status Code: 401
+    * Headers:
+        * Content-Type: application/json
 
-#### **Error Response: Require Authentication**
-- **Status Code:** `401 Unauthorized`
-
-**Headers:**
-```json
-Content-Type: application/json
+Body: 
 ```
-
-**Body:**
-```json
 {
-  "message": "Authentication required"
+    "errors": {
+        "message": "Authentication required"
+    }
 }
 ```
 
-### **All Endpoints that Require Proper Authorization**
+### **All endpoints that require proper authorization**
 
-All endpoints that require authentication AND that the current user has the proper permissions.
+All endpoints that require authentication and the current user does not have the correct role(s) or permission(s).
 
-#### **Request:**
-Endpoints that require proper authorization.
+* Request: endpoints that require proper authorization
+* Error Response: Require proper authorization
+    * Status Code: 401
+    * Headers:
+        * Content-Type: application/json
 
-#### **Error Response: Require Proper Authorization**
-- **Status Code:** `403 Forbidden`
-
-**Headers:**
-```json
-Content-Type: application/json
+Body: 
 ```
-
-**Body:**
-```json
 {
-  "message": "Unauthorized"
+    "errors": {
+        "message": "Unauthorized"
+    }
 }
 ```
 
----
+### **Get the Current User**
 
-## **User Authentication**
+Returns the information about the current user that is logged in.
 
-### **1. Get the Current User**
-Returns the information of the currently logged-in user.
+* Require Authentication: false
+* Request
+    * Method: GET
+    * Route path: /api/users/:userId
+    * Body: none
+* Successful Response when there is a logged in user
+    * Status Code: 200
+    * Headers:
+        * Content-Type: application/json
 
-- **Require Authentication:** ✅ Yes
-- **Method:** `GET`
-- **Route:** `/api/users/me`
-
-**Headers:**
-```json
-Authorization: Bearer <token>
+Body: 
 ```
-
-**Success Response:**
-- **Status Code:** `200 OK`
-
-**Body:**
-```json
 {
-  "id": 1,
-  "username": "Demo",
-  "email": "demo@aa.io",
-  "avatar": "https://example.com/avatar.jpg",
-  "bio": "I love hiking!",
-  "interests": "Hiking, Camping"
+  "user": {
+    "id": 1,
+    "firstName": "John",
+    "lastName": "Smith", 
+    "username": "Smith_John",
+    "email": "john.smith@gmail.com"
+  }
 }
 ```
 
-#### **Error: User Not Logged In**
-- **Status Code:** `401 Unauthorized`
+* Successful Response when there is no logged-in user
+    * Status Code: 200
+    * Headers:
+        * Content-Type: application/json
 
-**Body:**
-```json
+Body: 
+```
 {
-  "message": "Authentication required"
+  "user": null
 }
 ```
 
----
+### **Log In a User**
 
-### **2. Log In a User**
-Logs in a user and returns their information.
+Logs in a current user with valid credentials and returns the current user's information.
 
-- **Require Authentication:** ❌ No
-- **Method:** `POST`
-- **Route:** `/api/auth/login`
+* Require Authentication: false
+* Request
+    * Method: POST
+    * Route path: /api/auth/login
+    * Headers:
+        * Content-Type: application/json
 
-**Headers:**
-```json
-Content-Type: application/json
+Body: 
 ```
-
-**Body:**
-```json
 {
   "email": "demo@aa.io",
   "password": "password"
 }
 ```
 
-**Success Response:**
-- **Status Code:** `200 OK`
+* Successful Response
+    * Status Code: 200
+    * Headers:
+        * Content-Type: application/json
 
-**Body:**
-```json
+Body: 
+```
 {
   "user": {
     "id": 1,
-    "username": "Demo",
-    "email": "demo@aa.io",
-    "avatar": "https://example.com/avatar.jpg",
-    "bio": "I love hiking!",
-    "interests": "Hiking, Camping"
+    "firstName": "John",
+    "lastName": "Smith", 
+    "username": "Smith_John",
+    "email": "john.smith@gmail.com"
   }
 }
 ```
 
-#### **Error: Invalid Credentials**
-- **Status Code:** `401 Unauthorized`
+* Error Response: Invalid credentials
+    * Status Code: 401
+    * Headers:
+        * Content-Type: application/json
 
-**Body:**
-```json
+Body: 
+```
 {
-  "message": "Invalid email or password."
+  "email": [
+    "Email provided not found."
+  ]
 }
 ```
 
-#### **Error: User Not Found**
-- **Status Code:** `404 Not Found`
+### **Delete User Profile**
 
-**Body:**
-```json
-{
-  "message": "User not found."
-}
-```
-
----
-
-### **3. Sign Up a New User**
-Registers a new user and logs them in.
-
-- **Require Authentication:** ❌ No
-- **Method:** `POST`
-- **Route:** `/api/auth/signup`
-
-**Headers:**
-```json
-Content-Type: application/json
-```
-
-**Body:**
-```json
-{
-  "username": "new_user",
-  "email": "newuser@aa.io",
-  "password": "securepassword"
-}
-```
-
-**Success Response:**
-- **Status Code:** `201 Created`
-
-**Body:**
-```json
-{
-  "user": {
-    "id": 2,
-    "username": "new_user",
-    "email": "newuser@aa.io",
-    "avatar": null,
-    "bio": null,
-    "interests": null
-  }
-}
-```
-
-#### **Error: User Already Exists**
-- **Status Code:** `400 Bad Request`
-
-**Body:**
-```json
-{
-  "message": "Email or username is already in use."
-}
-```
-
-#### **Error: Invalid Data**
-- **Status Code:** `400 Bad Request`
-
-**Body:**
-```json
-{
-  "message": "Password must be at least 6 characters long."
-}
-```
-
----
-
-### **4. Delete User Profile**
 Deletes the currently authenticated user's profile. This action is irreversible.
 
-- **Require Authentication:** ✅ Yes
-- **Method:** `DELETE`
-- **Route:** `/api/users/me`
+* Require Authentication: true
+* Request
+    * Method: DELETE
+    * Route path: /api/users/me
+    * Headers:
+        * Authorization: Bearer <token>
 
-**Headers:**
-```json
-Authorization: Bearer <token>
+Body: `None`
+
+* Successful Response
+    * Status Code: 200
+    * Headers:
+        * Content-Type: application/json
+
+Body: 
 ```
-
-**Body:** `None`
-
-**Success Response:**
-- **Status Code:** `200 OK`
-
-**Body:**
-```json
 {
   "message": "User profile successfully deleted."
 }
 ```
 
-#### **Error: Unauthorized**
-- **Status Code:** `401 Unauthorized`
+* Error Response: Unauthorized
+    * Status Code: 401
+    * Headers:
+        * Content-Type: application/json
 
-**Body:**
-```json
+Body: 
+```
 {
-  "message": "Unauthorized. Please log in."
+  "errors": {
+    "message": "Unauthorized. Please log in."
+  }
 }
 ```
 
-#### **Error: User Not Found**
-- **Status Code:** `404 Not Found`
+* Error Response: User Not Found
+    * Status Code: 404
+    * Headers:
+        * Content-Type: application/json
 
-**Body:**
-```json
+Body: 
+```
 {
-  "message": "User not found."
+  "errors": {
+    "message": "User not found."
+  }
 }
 ```
 

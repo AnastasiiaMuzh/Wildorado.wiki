@@ -283,7 +283,7 @@ Body:
 }
 ```
 
-## **Get Friends List**
+### **Get Friends List**
 
 Retrieves a list of a user's friends.
 

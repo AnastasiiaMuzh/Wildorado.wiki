@@ -1037,7 +1037,8 @@ Deletes an existing image for a location specified by its ID.
   "message": "Image not found."
 }
 ```
-    * Error: Unauthorized
+
+* Error: Unauthorized
     * Status Code: 401 Unauthorized
 
 * Body:

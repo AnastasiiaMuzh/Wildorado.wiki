@@ -1570,9 +1570,10 @@ Deletes an existing event.
 }
 ```
 
-### **EVENT COMMENTS**
+## **EVENT COMMENTS**
 
-Add a Comment to an Event
+### **Add a Comment to an Event**
+
 Adds a comment to a specific event.
 
 * Require Authentication: ✅ Yes

@@ -3,8 +3,9 @@
 ## **USER AUTHENTICATION/AUTHORIZATION**
 
 ### **All endpoints that require authentication**
-```All Endpoints that Require Authentication
-All endpoints that require a current user to be logged in.
+**All Endpoints that Require Authentication
+**All endpoints that require a current user to be logged in.
+```js
 
 Request: Any endpoints that require authentication.
 

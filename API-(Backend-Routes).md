@@ -357,7 +357,7 @@ Sends a friend request to another user.
 * Headers:
 * Authorization: Bearer <token>
 * Body: None
-    * Success Response
+* Success Response
     * Status Code: 201 Created
 
 * Body:
@@ -439,7 +439,7 @@ Returns all the categories.
 
 * Body: None
 
-    * Success Response
+* Success Response
     * Status Code: 200 OK
 
 **Headers:**
@@ -462,7 +462,7 @@ Content-Type: application/json
 }
 ```
 * Error: Server Error
-* Status Code: 500 Internal Server Error
+    * Status Code: 500 Internal Server Error
 
 * Body:
 ```
@@ -472,7 +472,7 @@ Content-Type: application/json
 }
 ```
 * Error: No Categories Found
-* Status Code: 404 Not Found
+    * Status Code: 404 Not Found
 
 * Body:
 ```
@@ -493,7 +493,7 @@ Returns all locations without filters.
 
 * Body: None
 
-    * Success Response
+* Success Response
     * Status Code: 200 OK
 
 **Headers:**
@@ -517,7 +517,7 @@ Content-Type: application/json
 }
 ```
 * Error: No Locations Found
-* Status Code: 404 Not Found
+    * Status Code: 404 Not Found
 
 * Body:
 ```
@@ -535,7 +535,7 @@ Returns all locations with optional filters.
 
 * Body: None
 
-    * Success Response
+* Success Response
     * Status Code: 200 OK
 
 **Headers:**
@@ -559,7 +559,7 @@ Content-Type: application/json
 }
 ```
 * Error: Query Parameter Validation Errors
-* Status Code: 400 Bad Request
+    * Status Code: 400 Bad Request
 
 * Body:
 ```
@@ -574,7 +574,7 @@ Content-Type: application/json
 }
 ```
 * Error: No Locations Found
-* Status Code: 404 Not Found
+    * Status Code: 404 Not Found
 
 * Body:
 ```
@@ -597,7 +597,7 @@ Authorization: Bearer <token>
 ```
 * Body: None
 
-    * Success Response
+* Success Response
     * Status Code: 200 OK
 
 **Headers:**
@@ -621,7 +621,7 @@ Content-Type: application/json
 }
 ```
 * Error: Unauthorized
-* Status Code: 401 Unauthorized
+    * Status Code: 401 Unauthorized
 
 * Body:
 ```
@@ -630,7 +630,7 @@ Content-Type: application/json
 }
 ```
 * Error: No Locations Found
-* Status Code: 404 Not Found
+    * Status Code: 404 Not Found
 
 * Body:
 ```
@@ -648,7 +648,7 @@ Content-Type: application/json
 
 * Body: None
 
-    * Success Response
+* Success Response
     * Status Code: 200 OK
 
 **Headers:**
@@ -679,8 +679,9 @@ Content-Type: application/json
   "Reviews": []  // or array of reviews
 }
 ```
+
 * Error: Location Not Found
-* Status Code: 404 Not Found
+    * Status Code: 404 Not Found
 
 * Body:
 ```
@@ -744,8 +745,9 @@ Content-Type: application/json
   "updatedAt": "2024-02-22 20:39:36"
 }
 ```
+
 * Error: Body Validation Errors
-* Status Code: 400 Bad Request
+    * Status Code: 400 Bad Request
 
 * Body:
 ```
@@ -762,8 +764,9 @@ Content-Type: application/json
   }
 }
 ```
+
 * Error: Unauthorized
-* Status Code: 401 Unauthorized
+    * Status Code: 401 Unauthorized
 
 * Body:
 ```
@@ -803,7 +806,8 @@ Content-Type: application/json
   "bestSeason": "Autumn"
 }
 ```
-    * Success Response
+
+* Success Response
     * Status Code: 200 OK
 
 * Body:
@@ -827,8 +831,9 @@ Content-Type: application/json
   "updatedAt": "2024-02-22 20:39:36"
 }
 ```
+
 * Error: Body Validation Errors
-* Status Code: 400 Bad Request
+    * Status Code: 400 Bad Request
 
 * Body:
 ```
@@ -865,7 +870,7 @@ Deletes an existing location.
 
 * Body: None
 
-    * Success Response
+* Success Response
     * Status Code: 200 OK
 
 * Body:
@@ -874,7 +879,8 @@ Deletes an existing location.
   "message": "Location successfully deleted."
 }
 ```
-    * Error: Location Not Found
+
+* Error: Location Not Found
     * Status Code: 404 Not Found
 
 * Body:
@@ -883,7 +889,8 @@ Deletes an existing location.
   "message": "Location not found."
 }
 ```
-    * Error: Unauthorized
+
+* Error: Unauthorized
     * Status Code: 401 Unauthorized
 
 * Body:
@@ -892,7 +899,8 @@ Deletes an existing location.
   "message": "Authentication required"
 }
 ```
-    * Error: Forbidden
+
+* Error: Forbidden
     * Status Code: 403 Forbidden
 
 * Body:
@@ -923,7 +931,8 @@ Content-Type: application/json
   "preview": true  // or false
 }
 ```
-    * Success Response
+
+* Success Response
     * Status Code: 201 Created
 
 * Body:
@@ -937,7 +946,8 @@ Content-Type: application/json
   "updatedAt": "2024-02-22 20:39:36"
 }
 ```
-    * Error: Maximum Number of Images Reached
+
+* Error: Maximum Number of Images Reached
     * Status Code: 403 Forbidden
 
 * Body:
@@ -946,7 +956,8 @@ Content-Type: application/json
   "message": "Maximum number of images reached for this location (10)"
 }
 ```
-    * Error: Location Not Found
+
+* Error: Location Not Found
     * Status Code: 404 Not Found
 
 * Body:
@@ -976,7 +987,8 @@ Content-Type: application/json
   "preview": false  // or true
 }
 ```
-    * Success Response
+
+* Success Response
     * Status Code: 200 OK
 
 * Body:
@@ -989,7 +1001,8 @@ Content-Type: application/json
   "updatedAt": "2024-02-22 20:39:36"
 }
 ```
-    * Error: Image Not Found
+
+* Error: Image Not Found
     * Status Code: 404 Not Found
 
 * Body:
@@ -998,7 +1011,8 @@ Content-Type: application/json
   "message": "Image not found."
 }
 ```
-    * Error: Unauthorized
+
+* Error: Unauthorized
     * Status Code: 401 Unauthorized
 
 *Body:
@@ -1019,7 +1033,7 @@ Deletes an existing image for a location specified by its ID.
 
 *Body: None
 
-    * Success Response
+* Success Response
     * Status Code: 200 OK
 
 * Body:
@@ -1028,7 +1042,8 @@ Deletes an existing image for a location specified by its ID.
   "message": "Image successfully deleted."
 }
 ```
-    * Error: Image Not Found
+
+* Error: Image Not Found
     * Status Code: 404 Not Found
 
 * Body:

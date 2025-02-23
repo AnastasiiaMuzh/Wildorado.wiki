@@ -189,39 +189,6 @@ Body:
 }
 ```
 
-## **Get User Profile**
-
-Returns detailed profile information of a specific user.
-
-* Require Authentication: ❌ No
-* Method: GET
-* Route: /api/users/:userId
-
-* Body: None
-
-* Success Response
-    * Status Code: 200 OK
-
-*Body:
-```
-{
-  "id": 1,
-  "username": "Demo",
-  "email": "demo@aa.io",
-  "avatar": "https://example.com/avatar.jpg",
-  "bio": "I love hiking!",
-  "interests": "Hiking, Camping"
-}
-```
-* Error: User Not Found
-    * Status Code: 404 Not Found
-
-* Body:
-```
-{
-  "message": "User not found."
-}
-```
 
 ## **Get User Profile**
 

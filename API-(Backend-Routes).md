@@ -34,6 +34,8 @@ Body:
 }
 ```
 
+## USER
+
 ### **Get the Current User**
 
 Returns the information of the currently logged-in user.
@@ -190,7 +192,7 @@ Body:
 ```
 
 
-## **Get User Profile**
+### **Get User Profile**
 
 Returns detailed profile information of a specific user.
 
@@ -314,7 +316,7 @@ Authorization: Bearer <token>
 }
 ```
 
-## **Send Friend Request**
+### **Send Friend Request**
 
 Sends a friend request to another user.
 
@@ -394,7 +396,7 @@ Body:
   "message": "User not found."
 }
 ```
-## Categories
+## CATEGORIES
 
 ### **Get all Categories**
 
@@ -448,9 +450,9 @@ Content-Type: application/json
 }
 ```
 
-## **Locations**
+## **LOCATIONS**
 
-Get All Locations
+### **Get All Locations**
 
 Returns all locations with optional pagination and filters.
 
@@ -895,9 +897,9 @@ Deletes an existing location.
 }
 ```
 
-### **Location Images**
+## **LOCATION IMAGES**
 
-** Add an Image to a Location **
+### ** Add an Image to a Location **
 
 Creates and returns a new image for a location specified by its ID.
 

@@ -34,7 +34,7 @@
 ✅ **As the author of a review, I want to delete an image from my review if needed.**  
 **Details:** The user removes an image from their review.
 
---
+---
 
 # Location Images  
 
@@ -50,7 +50,7 @@
 ✅ **As the owner of an image, I want to delete an image from a location so that I can remove outdated or incorrect content.**  
 **Details:** The user deletes an image from a location.  
 
---
+---
 
 # Reviews  
 
@@ -72,7 +72,7 @@
 ✅ **As the author of a review, I want to delete an image from my review so that I can remove it if needed.**  
 **Details:** The user deletes an image from their review.  
 
--- 
+---
 
 # Review Images  
 
@@ -82,7 +82,7 @@
 ✅ **As the owner of a review, I want to delete an image from my review so that I can remove unnecessary or incorrect content.**  
 **Details:** The user deletes an image from their review.  
 
---
+---
 
 # Events  
 
@@ -103,7 +103,8 @@
 
 ✅ **As the author of a comment, I want to delete my comment so that I can remove it if I change my mind.**  
 **Details:** The user deletes their comment.  
---
+
+---
 
 # Event Comments  
 

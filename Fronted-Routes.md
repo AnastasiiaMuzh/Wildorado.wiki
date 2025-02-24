@@ -17,7 +17,7 @@
 | PUT    | `/profile/edit` | Updates the user's profile.         |
 | GET    | `/friends`  | Displays the user's friend list.        |
 | POST   | `/friends/:userId`| Sends a friend request to another user.|
-| DELETE | `/profile/:userId` | Deletes the currently authenticated user's profile.         |
+| DELETE | `/profile/profile` | Deletes the currently authenticated user's profile.         |
 | GET    | `/categories`| Lists all categories.                  |
 
 
@@ -27,10 +27,10 @@
 | Method | Route       | Description                                       |
 |--------|-------------|---------------------------------------------------|
 | GET    | `/categories` | Lists all available categories.                 |
-| GET    | `/categories/:id`| Displays list of a specific category.        |
 
 
-## ** LOCATIONS**
+
+## **LOCATIONS**
 
 | Method | Route       | Description                                       |
 |--------|-------------|---------------------------------------------------|
@@ -38,7 +38,7 @@
 | GET    | `/api/locations/filtered`| Displays all locations with optional filters and pagination.|
 | GET    | `/api/locations/owned` | Displays all locations created by the currently logged-in user.|
 | GET    | `/api/locations/:id`   | Displays the details of a location specified by its ID.                 |
-| POST   | `/api/locations/new`   | Creates and returns a new location.            |
+| POST   | `/api/locations`   | Creates and returns a new location.            |
 | PUT    | `/api/locations/:id` | Updates and returns an existing location.        |
 | DELETE | `/api/locations/:id` | Deletes an existing location.        |
 
@@ -48,7 +48,6 @@
 | Method | Route       | Description                                       |
 |--------|-------------|---------------------------------------------------|
 | GET    | `/api/reviews/:reviewId/images`    | Displays all images for review.|
-| GET    | `/api/reviews/:reviewId/images/:imageId`    | Displays details of one image by ID.|
 | POST   | `/api/locations/:id/images`   | Adds an image to a location.|
 | PUT    | `/api/locations/:id/images/:imageId` | Updates an existing image for a location.|
 | DELETE | `/api/locations/:id/images/:imageId` | Deletes an image from a location.|
@@ -59,19 +58,26 @@
 | Method | Route       | Description                                       |
 |--------|-------------|---------------------------------------------------|
 | GET    | `/api/locations/:locationId/reviews`    | Displays all reviews.|
-| GET    | `/api/reviews/:reviewId`    | Displays details of one reviews by ID|
 | POST   | `/api/locations/:locationId/reviews`   | Creates a new review for a location.|
 | PUT    | `/api/reviews/:reviewId` | Updates an existing review.|
 | DELETE | `/api/reviews/:reviewId` | Deletes a review.|
+
+
+## **REVIEW IMAGES**
+
+| Method | Route       | Description                                       |
+|--------|-------------|---------------------------------------------------|
+| POST   | `/api/reviews/:reviewId/images`   | Adds an image to a review.|
+| DELETE | `/api/reviews/:reviewId/images/:imageId` | Deletes an image from a review.|
 
 
 ## **EVENTS**
 
 | Method | Route       | Description                                       |
 |--------|-------------|---------------------------------------------------|
-| GET    | `/api/events`    | Displays a list of all events..|
+| GET    | `/api/events`    | Displays a list of all events.|
 | GET    | `/api/events/:eventId`    | Displays detailed information about a specific event.|
-| POST   | `/api/events/new`   | Creates a new event at a specific location.|
+| POST   | `/api/events/`   | Creates a new event at a specific location.|
 | PUT    | `/api/events/:eventId` | Updates an existing event. |
 | DELETE | `/api/events/:eventId` | Deletes an existing event.|
 
@@ -81,7 +87,6 @@
 | Method | Route       | Description                                       |
 |--------|-------------|---------------------------------------------------|
 | GET    | `/api/events/:eventId/comments`    | Displays all comments for a specific event.|
-| GET    | `/api/events/:eventId/comments/:commentId`    | Displays details of a specific comment.|
 | POST   | `//api/events/:eventId/comments` | Adds a comment to a specific event. |
 | DELETE | `/api/events/:eventId/comments/:commentId` |Deletes a comment from an event. |
 

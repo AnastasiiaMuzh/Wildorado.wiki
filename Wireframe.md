@@ -14,3 +14,8 @@
 ![Screenshot 2025-02-24 at 8 32 13 AM](https://github.com/user-attachments/assets/28c24eef-9b07-445c-b80f-81107c601b75)
 
 ![Screenshot 2025-02-24 at 8 32 30 AM](https://github.com/user-attachments/assets/e963edda-28d2-4de8-8ca3-b5b557743118)
+
+# Profile
+![Screenshot 2025-02-24 at 3 24 08 PM](https://github.com/user-attachments/assets/cb7050bb-4938-417b-b899-58ff64956776)
+
+

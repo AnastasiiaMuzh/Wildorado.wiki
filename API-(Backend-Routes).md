@@ -40,7 +40,7 @@ Body:
 
 Returns the information of the currently logged-in user.
 
-* Require Authentication: ✅ Yes
+* Require Authentication: Yes
 * Method: GET
 * Route: /api/users/me
 
@@ -78,7 +78,7 @@ Body:
 
 Logs in a user and returns their information.
 
-* Require Authentication: ❌ No
+* Require Authentication: No
 * Method: POST
 * Route: /api/auth/login
 
@@ -136,7 +136,7 @@ Body:
 
 Registers a new user and logs them in.
 
-* Require Authentication: ❌ No
+* Require Authentication: No
 * Method: POST
 * Route: /api/auth/signup
 
@@ -196,7 +196,7 @@ Body:
 
 Returns detailed profile information of a specific user.
 
-* Require Authentication: ❌ No
+* Require Authentication: No
 * Method: GET
 * Route: /api/users/:userId
 * Body: None
@@ -229,7 +229,7 @@ Returns detailed profile information of a specific user.
 
 Allows users to update their profile information.
 
-* Require Authentication: ✅ Yes
+* Require Authentication: Yes
 * Method: PUT
 * Route: /api/users/userId
 
@@ -287,7 +287,7 @@ Body:
 
 Retrieves a list of a user's friends.
 
-* Require Authentication: ✅ Yes
+* Require Authentication: Yes
 * Method: GET
 * Route: /api/users/me/friends
 ** Headers: **
@@ -320,7 +320,7 @@ Authorization: Bearer <token>
 
 Sends a friend request to another user.
 
-* Require Authentication: ✅ Yes
+* Require Authentication: Yes
 * Method: POST
 * Route: /api/users/:userId/friends
 * Headers:
@@ -358,7 +358,7 @@ Sends a friend request to another user.
 
 Deletes the currently authenticated user's profile. This action is irreversible.
 
-* Require Authentication: ✅ Yes
+* Require Authentication: Yes
 * Method: DELETE
 * Route: /api/users/me
 
@@ -402,7 +402,7 @@ Body:
 
 Returns all the categories.
 
-* Require Authentication: ❌ No
+* Require Authentication: No
 * Method: GET
 * Route: /api/categories
 
@@ -456,7 +456,7 @@ Content-Type: application/json
 
 Returns all locations with optional pagination and filters.
 
-* Require Authentication: ❌ No
+* Require Authentication: No
 * Method: GET
 * Route: /api/locations
 
@@ -517,7 +517,7 @@ Content-Type: application/json
 
 Returns all locations with optional filters and pagination.
 
-* Require Authentication: ❌ No
+* Require Authentication: No
 * Method: GET
 * Route: /api/locations/filtered
 
@@ -579,7 +579,7 @@ Content-Type: application/json
 
 Returns all locations created by the currently logged-in user with optional pagination.
 
-* Require Authentication: ✅ Yes
+* Require Authentication: Yes
 * Method: GET
 * Route: /api/locations/owned
 * Query Parameters:
@@ -639,7 +639,7 @@ Content-Type: application/json
 
 Returns the details of a location specified by its ID.
 
-* Require Authentication: ❌ No
+* Require Authentication: No
 * Method: GET
 * Route: /api/locations/:id
 
@@ -688,7 +688,7 @@ Content-Type: application/json
 
 Creates and returns a new location.
 
-* Require Authentication: ✅ Yes
+* Require Authentication: Yes
 * Method: POST
 * Route: /api/locations
 
@@ -772,7 +772,7 @@ Content-Type: application/json
 
 Updates and returns an existing location.
 
-* Require Authentication: ✅ Yes
+* Require Authentication: Yes
 * Require Proper Authorization: Location must belong to the current user
 * Method: PUT
 * Route: /api/locations/:id
@@ -856,7 +856,7 @@ Content-Type: application/json
 
 Deletes an existing location.
 
-* Require Authentication: ✅ Yes
+* Require Authentication: Yes
 * Require Proper Authorization: Location must belong to the current user
 * Method: DELETE
 * Route: /api/locations/:id
@@ -903,7 +903,7 @@ Deletes an existing location.
 
 Creates and returns a new image for a location specified by its ID.
 
-* Require Authentication: ✅ Yes
+* Require Authentication: Yes
 * Require Proper Authorization: Location must belong to the current user
 * Method: POST
 * Route: /api/locations/:id/images
@@ -959,7 +959,7 @@ Content-Type: application/json
 
 Updates an existing image for a location specified by its ID.
 
-* Require Authentication: ✅ Yes
+* Require Authentication: Yes
 * Require Proper Authorization: Location must belong to the current user
 * Method: PUT
 * Route: /api/locations/:id/images/:imageId
@@ -1014,7 +1014,7 @@ Content-Type: application/json
 
 Deletes an existing image for a location specified by its ID.
 
-* Require Authentication: ✅ Yes
+* Require Authentication: Yes
 * Require Proper Authorization: Location must belong to the current user
 * Method: DELETE
 * Route: /api/locations/:id/images/:imageId
@@ -1056,7 +1056,7 @@ Create a Review
 
 Creates a new review about a location.
 
-* Require Authentication: ✅ Yes
+* Require Authentication: Yes
 * Method: POST
 * Route: /api/locations/:locationId/reviews
 
@@ -1105,7 +1105,7 @@ Content-Type: application/json
 
 Updates an existing review.
 
-* Require Authentication: ✅ Yes
+* Require Authentication: Yes
 * Require Proper Authorization: Review must belong to the current user
 * Method: PUT
 * Route: /api/reviews/:reviewId
@@ -1150,7 +1150,7 @@ Content-Type: application/json
 
 Deletes a review.
 
-* Require Authentication: ✅ Yes
+* Require Authentication: Yes
 * Require Proper Authorization: Review must belong to the current user
 * Method: DELETE
 * Route: /api/reviews/:reviewId
@@ -1179,7 +1179,7 @@ Join an Event
 
 Attaches the user to the event.
 
-* Require Authentication: ✅ Yes
+* Require Authentication: Yes
 * Method: POST
 * Route: /api/events/:eventId/participants
 
@@ -1212,7 +1212,7 @@ Authorization: Bearer <token>
 
 Removes a user from the list of event participants.
 
-*Require Authentication: ✅ Yes
+*Require Authentication: Yes
 * Method: DELETE
 * Route: /api/events/:eventId/participants
 
@@ -1244,7 +1244,7 @@ Add an Image to a Review
 
 Adds an image to the review.
 
-* Require Authentication: ✅ Yes
+* Require Authentication: Yes
 * Require Proper Authorization: Review must belong to the current user
 * Method: POST
 * Route: /api/reviews/:reviewId/images
@@ -1285,7 +1285,7 @@ Content-Type: application/json
 
 Removes an image from a review.
 
-* Require Authentication: ✅ Yes
+* Require Authentication: Yes
 * Require Proper Authorization: Review must belong to the current user
 * Method: DELETE
 * Route: /api/reviews/:reviewId/images/:imageId
@@ -1314,7 +1314,7 @@ Removes an image from a review.
 
 Creates a new event at a specific location.
 
-* Require Authentication: ✅ Yes
+* Require Authentication: Yes
 * Method: POST
 * Route: /api/events
 
@@ -1380,7 +1380,7 @@ Content-Type: application/json
 
 Returns a list of all events.
 
-* Require Authentication: ❌ No
+* Require Authentication: No
 * Method: GET
 * Route: /api/events
 * Success Response
@@ -1418,7 +1418,7 @@ Returns a list of all events.
 
 Returns detailed information about a specific event.
 
-* Require Authentication: ❌ No
+* Require Authentication: No
 * Method: GET
 * Route: /api/events/:eventId
 * Success Response
@@ -1462,7 +1462,7 @@ Returns detailed information about a specific event.
 ### **Update an Event**
 Updates an existing event.
 
-* Require Authentication: ✅ Yes
+* Require Authentication: Yes
 * Require Proper Authorization: Event must belong to the current user
 * Method: PUT
 * Route: /api/events/:eventId
@@ -1529,7 +1529,7 @@ Content-Type: application/json
 
 Deletes an existing event.
 
-* Require Authentication: ✅ Yes
+* Require Authentication: Yes
 * Require Proper Authorization: Event must belong to the current user
 * Method: DELETE
 * Route: /api/events/:eventId
@@ -1576,7 +1576,7 @@ Deletes an existing event.
 
 Adds a comment to a specific event.
 
-* Require Authentication: ✅ Yes
+* Require Authentication: Yes
 * Method: POST
 * Route: /api/events/:eventId/comments
 
@@ -1628,7 +1628,7 @@ Content-Type: application/json
 
 Deletes a comment from an event.
 
-* Require Authentication: ✅ Yes
+* Require Authentication: Yes
 * Require Proper Authorization: Comment must belong to the current user
 * Method: DELETE
 * Route: /api/events/:eventId/comments/:commentId
@@ -1675,7 +1675,7 @@ Deletes a comment from an event.
 
 Sends a friend request to another user.
 
-* Require Authentication: ✅ Yes
+* Require Authentication: Yes
 * Method: POST
 * Route: /api/friendships
 
@@ -1735,7 +1735,7 @@ Content-Type: application/json
 
 Retrieves a list of incoming and outgoing friend requests.
 
-* Require Authentication: ✅ Yes
+* Require Authentication: Yes
 * Method: GET
 * Route: /api/friendships/requests
 
@@ -1783,7 +1783,7 @@ Authorization: Bearer <token>
 
 Accepts a friend request.
 
-* Require Authentication: ✅ Yes
+* Require Authentication: Yes
 * Method: PUT
 * Route: /api/friendships/:friendshipId/accept
 
@@ -1827,7 +1827,7 @@ Authorization: Bearer <token>
 
 Rejects a friend request.
 
-* Require Authentication: ✅ Yes
+* Require Authentication: Yes
 * Method: DELETE
 * Route: /api/friendships/:friendshipId/reject
 
@@ -1867,7 +1867,7 @@ Authorization: Bearer <token>
 
 Retrieves the list of friends for the current user.
 
-* Require Authentication: ✅ Yes
+* Require Authentication: Yes
 * Method: GET
 * Route: /api/friendships/friends
 
@@ -1909,7 +1909,7 @@ Authorization: Bearer <token>
 
 Removes a user from the friends list.
 
-* Require Authentication: ✅ Yes
+* Require Authentication: Yes
 * Method: DELETE
 * Route: /api/friendships/:friendshipId
 
@@ -1949,7 +1949,7 @@ Authorization: Bearer <token>
 
 Blocks a user.
 
-* Require Authentication: ✅ Yes
+* Require Authentication: Yes
 * Method: PUT
 * Route: /api/friendships/:friendshipId/block
 
